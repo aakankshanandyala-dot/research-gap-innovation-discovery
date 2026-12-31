@@ -1,3 +1,4 @@
+from pathlib import Path
 
 import streamlit as st
 import pandas as pd
@@ -12,7 +13,7 @@ st.set_page_config(
 # Load trained project data
 @st.cache_resource
 def load_model():
-    return joblib.load("/content/research_project_model.pkl")
+    return joblib.load(Path(__file__).parent / "research_project_model.pkl")
 
 project = load_model()
 
